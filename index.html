@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HX Impact Post Studio</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      padding: 40px;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1f2937;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input, textarea, select, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #0077b5;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background: #005582;
+    }
+
+    .section-title {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #374151;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>HX Impact Post Studio</h1>
+
+<div class="card">
+
+<div class="section-title">Project Overview</div>
+<input id="hxType" placeholder="Heat Exchanger Configuration (Shell & Tube / Plate / Air Cooled)">
+<input id="industry" placeholder="Application Sector (Oil & Gas / Chemical / Power)">
+<input id="location" placeholder="Manufacturing Facility Location (City, Country)">
+
+<div class="section-title">Technical Specifications</div>
+<input id="diameter" placeholder="Shell Diameter (mm)">
+<input id="length" placeholder="Tube Length (meters)">
+<input id="duty" placeholder="Heat Duty (kW)">
+<input id="efficiency" placeholder="Efficiency Improvement (%)">
+
+<div class="section-title">Sustainability Impact</div>
+<input id="co2" placeholder="Estimated Annual CO₂ Reduction (tons)">
+<input id="cost" placeholder="Estimated Annual Energy Cost Saving ($)">
+<input id="trees" placeholder="Equivalent Trees Planted (optional, leave blank to auto-calc)">
+
+<div class="section-title">Project Image</div>
+<input type="file" id="photo">
+
+<button onclick="generate()">Generate Impact-Driven LinkedIn Post</button>
+
+</div>
+
+<script>
+function generate() {
+
+let hxType = document.getElementById("hxType").value;
+let industry = document.getElementById("industry").value;
+let location = document.getElementById("location").value;
+let diameter = document.getElementById("diameter").value;
+let length = document.getElementById("length").value;
+let duty = document.getElementById("duty").value;
+let efficiency = document.getElementById("efficiency").value;
+let co2 = document.getElementById("co2").value;
+let cost = document.getElementById("cost").value;
+let trees = document.getElementById("trees").value;
+
+if(!trees && co2){
+  trees = Math.round(co2 * 40); 
+}
+
+let prompt = `
+Write a high-impact viral LinkedIn post about a ${hxType} heat exchanger manufactured in ${location} for ${industry} application.
+
+Technical Highlights:
+- Diameter: ${diameter} mm
+- Length: ${length} m
+- Heat Duty: ${duty} kW
+- Efficiency Improvement: ${efficiency}%
+
+Sustainability Impact:
+- Annual CO2 Reduction: ${co2} tons
+- Equivalent Trees Planted: ${trees}
+- Annual Energy Cost Saving: $${cost}
+
+Structure requirements:
+- Start with a powerful engineering hook.
+- Use short paragraphs.
+- Make it storytelling driven.
+- Emphasize environmental impact strongly.
+- Mention how this contributes to decarbonization and ESG goals.
+- Include emojis.
+- Add 3 bullet technical insights.
+- End with an engaging question.
+- 180–220 words.
+`;
+
+window.open("https://chat.openai.com/?q=" + encodeURIComponent(prompt));
+
+}
+</script>
+
+</body>
+</html>
